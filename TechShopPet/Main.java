@@ -1,6 +1,7 @@
 package TechShopPet;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -10,7 +11,7 @@ public class Main {
 
         InventoryJsonStorage storage = new InventoryJsonStorage();
         StoreInventory inventory = null;
-        Cart cart =new Cart();
+        Cart cart = new Cart();
 
         try {
             inventory = storage.loadJson(filePath);
@@ -18,103 +19,105 @@ public class Main {
             System.out.println("Cant load filePath " + e.getMessage());
             return;
         }
-            Scanner myObj = new Scanner(System.in);
+        Scanner myObj = new Scanner(System.in);
 
-            boolean running = true;
+        boolean running = true;
 
-            while (running) {
+        while (running) {
 
-                System.out.println("""
-                        ============================
-                                 -- MENU: --
-                        ============================
-                         1. Add new phone
-                         2. Add new laptop
-                         3. Add new headphones
-                         4. Catalog
-                         5. Delete product
-                         6. Product by ID
-                         7. Save Catalog
-                        ----------------------------
-                                  -- CART:--
-                        ----------------------------
-                         8. Add product
-                         9.
-                         10.
-                         11.
-                         12.
-                         13.
-                        ----------------------------
-                         0. Exit
-                        ============================\s""");
+            System.out.println("""
+                    ============================
+                             -- MENU: --
+                    ============================
+                     1. Add new phone
+                     2. Add new laptop
+                     3. Add new headphones
+                     4. Catalog
+                     5. Find product
+                     6. Delete product
+                     7. Save Catalog
+                    ----------------------------
+                              -- CART:--
+                    ----------------------------
+                     8. Add product
+                     9.
+                     10.
+                     11.
+                     12.
+                     13.
+                    ----------------------------
+                     0. Exit
+                    ============================\s""");
 
-                int choice = readInt(myObj, "Choose an option", 0, 13);
-                switch (choice) {
-                    case 1: {
-                        boolean isAdded = addPhoneFromConsole(inventory, myObj);
-                        showAddResult(isAdded);
-                        break;
-                    }
-                    case 2: {
-                        boolean isAdded = addLaptopFromConsole(inventory, myObj);
-                        showAddResult(isAdded);
-                        break;
-                    }
-                    case 3: {
-                        boolean isAdded = addHeadphonesFromConsole(inventory, myObj);
-                        showAddResult(isAdded);
-                        break;
-                    }
-                    case 4: {
-                        List<Product> products = inventory.getAllProducts();
+            int choice = readInt(myObj, "Choose an option", 0, 14);
+            switch (choice) {
+                case 1: {
+                    boolean isAdded = addPhoneFromConsole(inventory, myObj);
+                    showAddResult(isAdded);
+                    break;
+                }
+                case 2: {
+                    boolean isAdded = addLaptopFromConsole(inventory, myObj);
+                    showAddResult(isAdded);
+                    break;
+                }
+                case 3: {
+                    boolean isAdded = addHeadphonesFromConsole(inventory, myObj);
+                    showAddResult(isAdded);
+                    break;
+                }
+                case 4: {
+                    List<Product> products = inventory.getAllProducts();
 
-                        if (products.isEmpty()) {
-                            System.out.println("Catalog is empty");
-                        } else {
-                            for (Product p : products) {
-                                System.out.println(p);
-                            }
+                    if (products.isEmpty()) {
+                        System.out.println("Catalog is empty");
+                    } else {
+                        for (Product p : products) {
+                            System.out.println(p);
                         }
-                        break;
                     }
-                    case 5: {
-                        removeProductFromConsole(myObj, inventory);
-                        break;
-                    }
-                    case 6: {
-                        findProductFromConsole(myObj, inventory);
-                        break;
-                    }
-                    case 7:{
-                        try {
-                            storage.saveJson(inventory, filePath);
-                            System.out.println("Save successful");
-                        } catch (IOException e) {
-                            System.out.println("Save failed");
-                            System.out.println(e.getMessage());
-                        }
-                        break;
-                    }
-                    case 8: {
-                        addToCartFromConsole(myObj, inventory, cart);
-                        break;
-                    }
-                    case 9: {
-
-                        break;
-                    }
-                    case 0:
-                        running = false;
-                        break;
-
-                    default:
-                        System.out.println("Wrong number. Enter number between 0 and 5.");
-                        break;
+                    break;
+                }
+                case 5: {
+                    searchProductFromConsole(myObj, inventory);
+                    break;
+                }
+                case 6: {
+                    removeProductFromConsole(myObj, inventory);
+                    break;
                 }
 
+                case 7: {
+                    try {
+                        storage.saveJson(inventory, filePath);
+                        System.out.println("Save successful");
+                    } catch (IOException e) {
+                        System.out.println("Save failed");
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+                }
+                case 8: {
+                    addToCartFromConsole(myObj, inventory, cart);
+                    break;
+                }
+                case 9: {
+
+                    break;
+                }
+                case 0:
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Wrong number. Enter number between 0 and 5.");
+                    break;
             }
 
+        }
+
     }
+
     public static void showAddResult(boolean isAdded) {
         if (isAdded) {
             System.out.println("Success : Product was added");
@@ -221,30 +224,56 @@ public class Main {
             }
         }
     }
+
     public static void findProductFromConsole(Scanner myObj, StoreInventory inventory) {
-        int input = readInt(myObj,"Enter ID: ", 100, 1000);
+        int input = readInt(myObj, "Enter ID: ", 100, 1000);
         Product product = inventory.getProductById(input);
-        if(product != null){
+        if (product != null) {
             System.out.println(product);
-        }else {
+        } else {
             System.out.println("Product not found");
         }
     }
+
     public static void removeProductFromConsole(Scanner myObj, StoreInventory inventory) {
-        int input = readInt(myObj,"Enter Id : ",100, 1000);
-        if(inventory.removeProduct(input)){
+        int input = readInt(myObj, "Enter Id : ", 100, 1000);
+        if (inventory.removeProduct(input)) {
             System.out.println("Product removed");
-        }else  {
+        } else {
             System.out.println("Product not found");
         }
     }
-    public  static void addToCartFromConsole(Scanner myObj, StoreInventory inventory, Cart cart) {
-        int input = readInt(myObj,"Enter Id : ",100, 1000);
+
+    public static void searchProductFromConsole(Scanner myObj, StoreInventory inventory) {
+        String input = readString(myObj, "Enter name or ID : ");
+        List<Product> result = new ArrayList<>();
+        try {
+            int id = Integer.parseInt(input);
+            Product product = inventory.getProductById(id);
+            if (product != null) {
+                result.add(product);
+            } else {
+                result = inventory.findProductsByName(input);
+            }
+        } catch (NumberFormatException e) {
+            result = inventory.findProductsByName(input);
+        }
+        if (result.isEmpty()) {
+            System.out.println("Product not found");
+        } else {
+            for (Product p : result) {
+                System.out.println(p);
+            }
+        }
+    }
+
+    public static void addToCartFromConsole(Scanner myObj, StoreInventory inventory, Cart cart) {
+        int input = readInt(myObj, "Enter Id : ", 100, 1000);
         Product product = inventory.getProductById(input);
-        if(product==null){
+        if (product == null) {
             System.out.println("Product not found");
             return;
-        }else{
+        } else {
             cart.addProduct(product);
             System.out.println("Product added");
         }

@@ -1,9 +1,9 @@
 package TechShopPet;
 
-import java.util.Map;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.ArrayList;
+import java.util.Map;
 
 public class StoreInventory {
     private final Map<Integer, Product> productsById = new HashMap<>();
@@ -71,6 +71,17 @@ public class StoreInventory {
 
     public List<Product> getAllProducts() {
         return new ArrayList<>(productsById.values());
+    }
+
+    public List<Product> findProductsByName(String query) {
+        query = query.toLowerCase();
+        List<Product> result = new ArrayList<>();
+        for (Product p : productsById.values()) {
+            if (p.getName().toLowerCase().contains(query)) {
+                result.add(p);
+            }
+        }
+        return result;
     }
 
 }
