@@ -1,7 +1,7 @@
 package TechShopPet;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Cart {
     private final List<Product> items = new ArrayList<>();
@@ -21,34 +21,38 @@ public class Cart {
         return total;
     }
 
-    public Product findMostExpensiveProduct() {
-        if (items.isEmpty()) {
-            throw new IllegalStateException("Cart is empty");
-        }
-        Product mostExpensive = items.get(0);
-        for (int i = 1; i < items.size(); i++) {
-            Product currentProduct = items.get(i);
-            if (currentProduct.getPrice() > mostExpensive.getPrice()) {
-                mostExpensive = currentProduct;
-            }
-        }
-        return mostExpensive;
+    public List<Product> getProducts() {
+
+        return new ArrayList<>(this.items);
     }
 
-    public List<Headphones> getWirelessHeadphonesOnly() {
-        List<Headphones> wirelessHeadphones = new ArrayList<>();
 
-        for (Product p : items) {
-            if (p instanceof Headphones h) {
-                if (h.isWireless()) {
-                    wirelessHeadphones.add(h);
+    public void clearCart() {
+        this.items.clear();
+    }
+
+    public List<Product> searchProducts(String query) {
+        List<Product> result = new ArrayList<>();
+        String lowerCaseQuery = query.toLowerCase();
+        try {
+            int id = Integer.parseInt(lowerCaseQuery);
+            for (Product p : items) {
+                if (p.getId() == id) {
+                    result.add(p);
+                }
+            }
+
+        } catch (NumberFormatException e) {
+            for (Product p : items) {
+                if (p.getName().toLowerCase().contains(lowerCaseQuery)) {
+                    result.add(p);
                 }
             }
         }
-        return wirelessHeadphones;
-    }
-
-    public List<Product> getProducts() {
-        return new ArrayList<>(this.items);
+        return result;
     }
 }
+
+
+
+

@@ -40,8 +40,8 @@ public class Main {
                               -- CART:--
                     ----------------------------
                      8. Add product
-                     9.
-                     10.
+                     9. Search product
+                     10. Show cart
                      11.
                      12.
                      13.
@@ -102,7 +102,11 @@ public class Main {
                     break;
                 }
                 case 9: {
-
+                    searchCartFromConsole(myObj, cart);
+                    break;
+                }
+                case 10: {
+                    showCart(cart);
                     break;
                 }
                 case 0:
@@ -276,6 +280,29 @@ public class Main {
         } else {
             cart.addProduct(product);
             System.out.println("Product added");
+        }
+    }
+
+    public static void searchCartFromConsole(Scanner myObj, Cart cart) {
+        String input = readString(myObj, "Enter name or ID : ");
+        List<Product> result = cart.searchProducts(input);
+        if (result.isEmpty()) {
+            System.out.println("Product not found");
+        } else {
+            for (Product p : result) {
+                System.out.println(p);
+            }
+        }
+    }
+
+    public static void showCart(Cart cart) {
+        if (cart.getProducts().isEmpty()) {
+            System.out.println("Cart is empty");
+        } else {
+            for (Product p : cart.getProducts()) {
+                System.out.println(p);
+            }
+            System.out.println("Total : " + cart.calculateTotal());
         }
     }
 }
