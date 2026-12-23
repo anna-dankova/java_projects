@@ -31,6 +31,17 @@ public class Cart {
         this.items.clear();
     }
 
+
+    private List<Product> findByName(String lowerQuery) {
+        List<Product> result = new ArrayList<>();
+        for (Product p : items) {
+            if (p.getName().toLowerCase().contains(lowerQuery)) {
+                result.add(p);
+            }
+        }
+        return result;
+    }
+
     public List<Product> searchProducts(String query) {
         List<Product> result = new ArrayList<>();
         String lowerCaseQuery = query.toLowerCase();
@@ -41,17 +52,18 @@ public class Cart {
                     result.add(p);
                 }
             }
-
-        } catch (NumberFormatException e) {
-            for (Product p : items) {
-                if (p.getName().toLowerCase().contains(lowerCaseQuery)) {
-                    result.add(p);
-                }
+            if (!result.isEmpty()) {
+                return result;
+            } else {
+                return findByName(lowerCaseQuery);
             }
+        } catch (NumberFormatException e) {
+            return findByName(lowerCaseQuery);
         }
-        return result;
     }
 }
+
+
 
 
 

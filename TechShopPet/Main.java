@@ -39,9 +39,9 @@ public class Main {
                     ----------------------------
                               -- CART:--
                     ----------------------------
-                     8. Add product
-                     9. Search product
-                     10. Show cart
+                     8. Show cart
+                     9. Add product
+                     10. Search product
                      11.
                      12.
                      13.
@@ -98,15 +98,15 @@ public class Main {
                     break;
                 }
                 case 8: {
-                    addToCartFromConsole(myObj, inventory, cart);
+                    showCart(cart);
                     break;
                 }
                 case 9: {
-                    searchCartFromConsole(myObj, cart);
+                    addToCartFromConsole(myObj, inventory, cart);
                     break;
                 }
                 case 10: {
-                    showCart(cart);
+                    searchCartFromConsole(myObj, cart);
                     break;
                 }
                 case 0:
