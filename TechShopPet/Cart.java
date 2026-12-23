@@ -61,8 +61,18 @@ public class Cart {
             return findByName(lowerCaseQuery);
         }
     }
-}
 
+    public boolean removeProduct(int id) {
+        for (Product p : items) {
+            if (p.getId() == id) {
+                int index = items.indexOf(p);
+                items.remove(index);
+                return true;
+            }
+        }
+        return false;
+    }
+}
 
 
 

@@ -42,7 +42,7 @@ public class Main {
                      8. Show cart
                      9. Add product
                      10. Search product
-                     11.
+                     11. Delete product
                      12.
                      13.
                     ----------------------------
@@ -109,12 +109,16 @@ public class Main {
                     searchCartFromConsole(myObj, cart);
                     break;
                 }
+                case 11: {
+                    removeCartFromConsole(myObj, cart);
+                    break;
+                }
                 case 0:
                     running = false;
                     break;
 
                 default:
-                    System.out.println("Wrong number. Enter number between 0 and 5.");
+                    System.out.println("Wrong number. Enter number between 0 and 11.");
                     break;
             }
 
@@ -303,6 +307,15 @@ public class Main {
                 System.out.println(p);
             }
             System.out.println("Total : " + cart.calculateTotal());
+        }
+    }
+
+    public static void removeCartFromConsole(Scanner myObj, Cart cart) {
+        int input = readInt(myObj, "Enter Id : ", 100, 1000);
+        if (cart.removeProduct(input)) {
+            System.out.println("Product removed");
+        } else {
+            System.out.println("Product not found");
         }
     }
 }
