@@ -43,7 +43,7 @@ public class Main {
                      9. Add product
                      10. Search product
                      11. Delete product
-                     12.
+                     12. Filter by type
                      13.
                     ----------------------------
                      0. Exit
@@ -111,6 +111,10 @@ public class Main {
                 }
                 case 11: {
                     removeCartFromConsole(myObj, cart);
+                    break;
+                }
+                case 12: {
+                    filterCartByTypeFromConsole(myObj, cart);
                     break;
                 }
                 case 0:
@@ -317,5 +321,24 @@ public class Main {
         } else {
             System.out.println("Product not found");
         }
+    }
+
+    public static void filterCartByTypeFromConsole(Scanner myObj, Cart cart) {
+        List<Product> result = new ArrayList<>();
+        String type = readString(myObj, "Enter Type : (Phone, Laptop, Headphones) ");
+        while (!type.equalsIgnoreCase("Phone")
+                && !type.equalsIgnoreCase("Laptop")
+                && !type.equalsIgnoreCase("Headphones")) {
+            type = readString(myObj, "Enter Type : ");
+        }
+        result = cart.filterByType(type);
+        if (result.isEmpty()) {
+            System.out.println("Cart is empty");
+        } else {
+            for (Product p : result) {
+                System.out.println(p);
+            }
+        }
+
     }
 }

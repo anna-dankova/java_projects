@@ -72,6 +72,15 @@ public class Cart {
         }
         return false;
     }
+    public List<Product> filterByType(String type) {
+        List<Product> result = new ArrayList<>();
+        for (Product p : items) {
+            if (p.getType().equalsIgnoreCase(type)) {
+                result.add(p);
+            }
+        }
+        return result;
+    }
 }
 
 
